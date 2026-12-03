@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.10.1-backpatch-00005
+release: 2.6.10.1-backpatch-00006
 baseline: v2.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-41716
@@ -42,12 +42,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-relational
-    note: New in this release; ported onto 2.6.10; fixed at 2.3.10.1-backpatch-00005 (backpatch-spring-data-relational@db819e5..938f33a).
+    note: Carried from 2.6.10.1-backpatch-00005; ported onto 2.6.10; fixed at 2.3.10.1-backpatch-00005 (backpatch-spring-data-relational@db819e5..938f33a).
+  - cve: CVE-2026-41696
+    upstream_fix_url: https://github.com/spring-projects/spring-data-mongodb/commit/24d5afc0c7df223150e06fce3f64c226bcc88ca2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41696
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-mongodb/commit/340f96e
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-mongodb
+    note: New in this release; ported onto 2.6.10; fixed at 3.3.10.1-backpatch-00006 (backpatch-spring-data-mongodb@340f96e).
 tests:
-  commit: 05faa3743f7a0d66e2387e0ed3021e06c0bc50c3
+  commit: 53224d33a845b6d114515f865782aef1e1f8e160
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-data-relational-2.3.10.1-backpatch-00005-tests.zip
-  report_sha256: c459ac98be224de03a68673c402430e22b1aa904c588b1760dad19878bb49034
+  report: spring-data-mongodb-3.3.10.1-backpatch-00006-tests.zip
+  report_sha256: 51a25bd7c73c506517dfb1d8542f1da42cde3c325e46a0013d4a37a9f4209d50
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41697 carried by moderne-backpatch-alliance/backpatch-spring-data-relational at v2.3.10.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41696 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v3.3.10.1-backpatch-00006, whose .backpatch/patch-evidence.yaml records the tests that ran
