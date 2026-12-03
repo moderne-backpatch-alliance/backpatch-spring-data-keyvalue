@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.6.10.1-backpatch-00006
+release: 2.6.10.1-backpatch-00007
 baseline: v2.6.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-41716
@@ -50,12 +50,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: New in this release; ported onto 2.6.10; fixed at 3.3.10.1-backpatch-00006 (backpatch-spring-data-mongodb@340f96e).
+    note: Carried from 2.6.10.1-backpatch-00006; ported onto 2.6.10; fixed at 3.3.10.1-backpatch-00006 (backpatch-spring-data-mongodb@340f96e).
+  - cve: CVE-2026-41729
+    upstream_fix_url: https://github.com/spring-projects/spring-data-rest/commit/9ba7da5cc686f22e2ce51e5740afc48b9b03621f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41729
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-rest/commit/7ad072e
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-rest-webmvc
+    note: New in this release; ported onto 2.6.10; fixed at 3.6.10.1-backpatch-00007 (backpatch-spring-data-rest@7ad072e).
 tests:
-  commit: 53224d33a845b6d114515f865782aef1e1f8e160
+  commit: 4de26b66fca913a2a10d780840ac1f7b9f21b63d
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: spring-data-mongodb-3.3.10.1-backpatch-00006-tests.zip
-  report_sha256: 51a25bd7c73c506517dfb1d8542f1da42cde3c325e46a0013d4a37a9f4209d50
+  report: spring-data-rest-webmvc-3.6.10.1-backpatch-00007-tests.zip
+  report_sha256: 78651c1a0fa990432349ff5b514998824f04d8c5caafedc231ad73b858a4fd37
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41696 carried by moderne-backpatch-alliance/backpatch-spring-data-mongodb at v3.3.10.1-backpatch-00006, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41729 carried by moderne-backpatch-alliance/backpatch-spring-data-rest at v3.6.10.1-backpatch-00007, whose .backpatch/patch-evidence.yaml records the tests that ran
